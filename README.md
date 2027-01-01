@@ -52,6 +52,32 @@ databases. Then it deletes the copy. By the end of 2026, 17 different containers
 The first run found a bug in the test itself: the copy inherited delete protection from the original and could not be
 cleaned up.
 
+## AI agents
+
+An AI assistant runs the schedule for the lab. On January 1, 2027, it had 82 active jobs. **Only 14 of them call an AI
+model.** The other 68 are plain scripts, because a script is cheaper and gives the same answer every time. AI gets the work
+that needs judgment: sorting mail, writing summaries, deciding what matters this week.
+
+- **One brief.** The checks report what changed, and a brief at 8:30 each morning sums it up. Urgent problems still reach
+  me right away.
+- **One gateway.** Model API calls go through a single gateway (LiteLLM) that tracks usage and cost. Langfuse keeps a trace
+  of calls for debugging. The gateway handled about 16,000 requests in December 2026.
+- **Shared memory.** The assistant keeps long-term memory in its own service, which is one of the six protected ones.
+
+### Limits
+
+| Agent | Can | Can't |
+| --- | --- | --- |
+| Code reviewer | Read the week's code changes and report problems | Run commands, use the web or keep a login |
+| Alert investigator | Read logs and status, then propose a fix | Apply that fix until I reply "fix" |
+| Security investigator (on trial) | Mark a finding explained when it can cite evidence | Change anything, or close a finding on a guess |
+
+An agent can be wrong, so I treat what it finds as a lead to check.
+
+**Trials before trust.** The security investigator has logged its decisions since October without acting on them. Replayed
+against a real week, it explained 65 of 82 findings with evidence, got none of those wrong, and left 17 for me. It follows
+fixed rules today. Adding an AI model is a later step.
+
 ## Active Directory security lab
 
 An isolated network with a Windows Server 2022 domain controller, a Windows 11 workstation, a Kali attack machine and
