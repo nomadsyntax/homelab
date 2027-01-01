@@ -8,22 +8,7 @@ I build much of it with AI coding agents. I set the goals, approve the changes a
 
 ## How it fits together
 
-```mermaid
-flowchart LR
-    subgraph main[Main server]
-        P[Six protected services]
-        O[About 30 other containers and VMs]
-    end
-    subgraph second[Second server]
-        C[Standby copies]
-    end
-    P -- "copied every 5 minutes" --> C
-    V[Third machine: tie-breaking vote] -.- main
-    V -.- second
-    main --> M[Prometheus, Grafana, Loki]
-    main --> B[Backups]
-    B --> R[Weekly restore test]
-```
+![Diagram: six protected services on the main server are copied to the second server every five minutes. A third machine has the deciding vote. The main server feeds monitoring and backups, and one backup is restored as a test every week.](overview.svg)
 
 The third vote matters. With only two servers, neither can tell whether the other one died or the cable between them did.
 
